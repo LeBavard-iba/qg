@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le QG du Bavard</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --fond:#2b1f0e; --carte:#5c4826; --jaune:#f5c518; --texte:#fff8ea; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; }
+  body { background:var(--fond); color:var(--texte); font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 16px; text-align:center; }
+  .logo { width:84px; height:84px; border-radius:50%; background:var(--jaune); color:#111; font-weight:900; display:flex;
+          flex-direction:column; align-items:center; justify-content:center; line-height:1; margin-bottom:18px; }
+  .logo b { font-size:28px; } .logo small { font-size:9px; letter-spacing:.5px; }
+  h1 { font-size:24px; margin-bottom:6px; }
+  p.sous { opacity:.85; margin-bottom:22px; }
+  .etapes { background:var(--carte); border-radius:22px; padding:18px 18px; width:100%; max-width:360px; text-align:left; }
+  .etape { display:flex; gap:12px; align-items:center; padding:8px 0; }
+  .num { flex:0 0 32px; height:32px; border-radius:50%; background:var(--jaune); color:#111; font-weight:800;
+         display:flex; align-items:center; justify-content:center; }
+  .pts { display:inline-block; background:#fff; color:#111; border-radius:8px; padding:0 8px; font-weight:900; letter-spacing:1px; }
+  .btn { display:block; width:100%; max-width:360px; margin-top:18px; padding:15px; border-radius:999px; background:var(--jaune);
+         color:#111; font-weight:800; text-decoration:none; font-size:17px; }
+  .lien { margin-top:14px; font-size:14px; opacity:.75; color:var(--texte); }
+  /* Flèche animée vers le coin haut droit (là où TikTok/Instagram mettent les ⋯) */
+  .fleche { position:fixed; top:calc(env(safe-area-inset-top) + 6px); right:14px; display:flex; flex-direction:column; align-items:flex-end; pointer-events:none; }
+  .fleche svg { width:74px; height:74px; animation:pointe 1s ease-in-out infinite; filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+  .fleche span { margin-top:2px; background:var(--jaune); color:#111; font-weight:800; font-size:14px; padding:4px 10px; border-radius:999px;
+                 animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pointe { 0%,100% { transform:translate(0,0); } 50% { transform:translate(6px,-10px); } }
+  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
+  #inapp, #normal { display:flex; flex-direction:column; align-items:center; width:100%; }
+  .cache { display:none !important; }
+</style>
+</head>
+<body>
+  <div id="inapp" class="cache">
+    <div class="fleche" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#f5c518" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 56 L52 14"/><path d="M24 12 H52 V40"/>
+      </svg>
+      <span>Clique ici</span>
+    </div>
+
+    <div class="logo"><small>LE</small><b>QG</b><small>DU BAVARD</small></div>
+    <h1>Tu y es presque 🙌</h1>
+    <p class="sous">Plus que 2 secondes :</p>
+
+    <div class="etapes">
+      <div class="etape"><div class="num">1</div><div>Clique sur <span class="pts">⋯</span> en haut à droite</div></div>
+      <div class="etape"><div class="num">2</div><div>Choisis <b>« Ouvrir dans le navigateur »</b></div></div>
+      <div class="etape"><div class="num">3</div><div>Le QG s'ouvre dans Telegram 🤝</div></div>
+    </div>
+
+    <a id="direct" class="btn cache" href="#">Ouvrir directement le QG</a>
+    <a class="lien" href="https://t.me/leqgdubavard">Lien du canal : t.me/leqgdubavard</a>
+  </div>
+
+  <div id="normal">
+    <div class="logo"><small>LE</small><b>QG</b><small>DU BAVARD</small></div>
+    <h1>Le QG du Bavard</h1>
+    <p class="sous">Job, argent, business : des conseils chaque jour, gratuitement.</p>
+    <a class="btn" href="https://t.me/leqgdubavard">Rejoindre le QG sur Telegram</a>
+  </div>
+
+<script>
+  (function () {
+    var CANAL = "https://t.me/leqgdubavard";
+    var ua = navigator.userAgent || "";
+    var test = /[?&]test=1/.test(location.search);
+    // Navigateurs internes qui bloquent l'ouverture de Telegram
+    var interne = test || /BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
+    if (!interne) { location.replace(CANAL); return; }
+
+    document.getElementById("normal").classList.add("cache");
+    document.getElementById("inapp").classList.remove("cache");
+
+    var direct = document.getElementById("direct");
+    if (/Android/i.test(ua)) {
+      // Android : ouvre Chrome directement sur le canal
+      direct.href = "intent://t.me/leqgdubavard#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(CANAL) + ";end";
+      direct.classList.remove("cache");
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      // iPhone récent : tente d'ouvrir Safari (sinon, les étapes ci-dessus marchent toujours)
+      direct.href = "x-safari-https://t.me/leqgdubavard";
+      direct.classList.remove("cache");
+    }
+  })();
+</script>
+</body>
+</html>

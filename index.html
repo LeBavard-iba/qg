@@ -25,18 +25,27 @@
          color:#111; font-weight:800; text-decoration:none; font-size:17px; }
   .lien { margin-top:14px; font-size:14px; opacity:.75; color:var(--texte); }
   /* Flèche animée vers le coin haut droit (là où TikTok/Instagram mettent les ⋯) */
-  .fleche { position:fixed; top:calc(env(safe-area-inset-top) + 6px); right:14px; display:flex; flex-direction:column; align-items:flex-end; pointer-events:none; }
-  .fleche svg { width:74px; height:74px; animation:pointe 1s ease-in-out infinite; filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
-  .fleche span { margin-top:2px; background:var(--jaune); color:#111; font-weight:800; font-size:14px; padding:4px 10px; border-radius:999px;
-                 animation:pulse 1.4s ease-in-out infinite; }
-  @keyframes pointe { 0%,100% { transform:translate(0,0); } 50% { transform:translate(6px,-10px); } }
-  @keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
+  .fleche { position:fixed; top:calc(env(safe-area-inset-top) + 14px); right:18px; display:flex; flex-direction:column; align-items:flex-end; pointer-events:none; z-index:5; }
+  .fleche svg { width:96px; height:96px; animation:pointe .8s cubic-bezier(.3,1.6,.5,1) infinite alternate;
+                filter:drop-shadow(0 0 10px rgba(245,197,24,.8)) drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+  .fleche span { margin-top:4px; background:var(--jaune); color:#111; font-weight:900; font-size:17px; padding:6px 14px; border-radius:999px;
+                 box-shadow:0 0 0 0 rgba(245,197,24,.7); animation:secoue 1.6s ease-in-out infinite, halo 1.6s ease-out infinite; }
+  /* Ondes qui pulsent dans le coin des ⋯ */
+  .onde { position:fixed; top:calc(env(safe-area-inset-top) - 22px); right:-22px; width:70px; height:70px; border-radius:50%;
+          border:4px solid var(--jaune); opacity:0; pointer-events:none; animation:onde 1.6s ease-out infinite; }
+  .onde.d2 { animation-delay:.53s; } .onde.d3 { animation-delay:1.06s; }
+  @keyframes pointe { 0% { transform:translate(-8px,10px) scale(.95); } 100% { transform:translate(10px,-14px) scale(1.12); } }
+  @keyframes secoue { 0%,60%,100% { transform:rotate(0); } 70% { transform:rotate(-6deg) scale(1.08); } 80% { transform:rotate(6deg) scale(1.08); } 90% { transform:rotate(-3deg); } }
+  @keyframes halo { 0% { box-shadow:0 0 0 0 rgba(245,197,24,.7); } 100% { box-shadow:0 0 0 14px rgba(245,197,24,0); } }
+  @keyframes onde { 0% { transform:scale(.3); opacity:.9; } 100% { transform:scale(1.8); opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .fleche svg, .fleche span, .onde { animation:none; } .onde { opacity:.6; } }
   #inapp, #normal { display:flex; flex-direction:column; align-items:center; width:100%; }
   .cache { display:none !important; }
 </style>
 </head>
 <body>
   <div id="inapp" class="cache">
+    <div class="onde" aria-hidden="true"></div><div class="onde d2" aria-hidden="true"></div><div class="onde d3" aria-hidden="true"></div>
     <div class="fleche" aria-hidden="true">
       <svg viewBox="0 0 64 64" fill="none" stroke="#f5c518" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M10 56 L52 14"/><path d="M24 12 H52 V40"/>
@@ -54,7 +63,6 @@
       <div class="etape"><div class="num">3</div><div>Le QG s'ouvre dans Telegram 🤝</div></div>
     </div>
 
-    <a id="direct" class="btn cache" href="#">Ouvrir directement le QG</a>
     <a class="lien" href="https://t.me/leqgdubavard">Lien du canal : t.me/leqgdubavard</a>
   </div>
 
@@ -76,17 +84,6 @@
 
     document.getElementById("normal").classList.add("cache");
     document.getElementById("inapp").classList.remove("cache");
-
-    var direct = document.getElementById("direct");
-    if (/Android/i.test(ua)) {
-      // Android : ouvre Chrome directement sur le canal
-      direct.href = "intent://t.me/leqgdubavard#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(CANAL) + ";end";
-      direct.classList.remove("cache");
-    } else if (/iPhone|iPad|iPod/i.test(ua)) {
-      // iPhone récent : tente d'ouvrir Safari (sinon, les étapes ci-dessus marchent toujours)
-      direct.href = "x-safari-https://t.me/leqgdubavard";
-      direct.classList.remove("cache");
-    }
   })();
 </script>
 </body>

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Le QG du Bavard</title>
+<title>Le Club des Bavards · Free</title>
 <meta name="robots" content="noindex">
 <style>
-  :root { --fond:#2b1f0e; --carte:#5c4826; --jaune:#f5c518; --texte:#fff8ea; }
+  :root { --fond:#0f0f0e; --carte:#1f1e1c; --jaune:#ffc62b; --texte:#ffffff; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html,body { height:100%; }
   body { background:var(--fond); color:var(--texte); font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
          display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 16px; text-align:center; }
   .logo { width:84px; height:84px; border-radius:50%; background:var(--jaune); color:#111; font-weight:900; display:flex;
           flex-direction:column; align-items:center; justify-content:center; line-height:1; margin-bottom:18px; }
-  .logo b { font-size:28px; } .logo small { font-size:9px; letter-spacing:.5px; }
+  .logo b { font-size:19px; } .logo small { font-size:9px; letter-spacing:.5px; }
   h1 { font-size:24px; margin-bottom:6px; }
   p.sous { opacity:.85; margin-bottom:22px; }
   .etapes { background:var(--carte); border-radius:22px; padding:18px 18px; width:100%; max-width:360px; text-align:left; }
@@ -27,16 +27,16 @@
   /* Flèche animée vers le coin haut droit (là où TikTok/Instagram mettent les ⋯) */
   .fleche { position:fixed; top:calc(env(safe-area-inset-top) + 14px); right:18px; display:flex; flex-direction:column; align-items:flex-end; pointer-events:none; z-index:5; }
   .fleche svg { width:96px; height:96px; animation:pointe .8s cubic-bezier(.3,1.6,.5,1) infinite alternate;
-                filter:drop-shadow(0 0 10px rgba(245,197,24,.8)) drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+                filter:drop-shadow(0 0 10px rgba(255,198,43,.8)) drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
   .fleche span { margin-top:4px; background:var(--jaune); color:#111; font-weight:900; font-size:17px; padding:6px 14px; border-radius:999px;
-                 box-shadow:0 0 0 0 rgba(245,197,24,.7); animation:secoue 1.6s ease-in-out infinite, halo 1.6s ease-out infinite; }
+                 box-shadow:0 0 0 0 rgba(255,198,43,.7); animation:secoue 1.6s ease-in-out infinite, halo 1.6s ease-out infinite; }
   /* Ondes qui pulsent dans le coin des ⋯ */
   .onde { position:fixed; top:calc(env(safe-area-inset-top) - 22px); right:-22px; width:70px; height:70px; border-radius:50%;
           border:4px solid var(--jaune); opacity:0; pointer-events:none; animation:onde 1.6s ease-out infinite; }
   .onde.d2 { animation-delay:.53s; } .onde.d3 { animation-delay:1.06s; }
   @keyframes pointe { 0% { transform:translate(-8px,10px) scale(.95); } 100% { transform:translate(10px,-14px) scale(1.12); } }
   @keyframes secoue { 0%,60%,100% { transform:rotate(0); } 70% { transform:rotate(-6deg) scale(1.08); } 80% { transform:rotate(6deg) scale(1.08); } 90% { transform:rotate(-3deg); } }
-  @keyframes halo { 0% { box-shadow:0 0 0 0 rgba(245,197,24,.7); } 100% { box-shadow:0 0 0 14px rgba(245,197,24,0); } }
+  @keyframes halo { 0% { box-shadow:0 0 0 0 rgba(255,198,43,.7); } 100% { box-shadow:0 0 0 14px rgba(255,198,43,0); } }
   @keyframes onde { 0% { transform:scale(.3); opacity:.9; } 100% { transform:scale(1.8); opacity:0; } }
   @media (prefers-reduced-motion: reduce) { .fleche svg, .fleche span, .onde { animation:none; } .onde { opacity:.6; } }
   #inapp, #normal { display:flex; flex-direction:column; align-items:center; width:100%; }
@@ -47,30 +47,31 @@
   <div id="inapp" class="cache">
     <div class="onde" aria-hidden="true"></div><div class="onde d2" aria-hidden="true"></div><div class="onde d3" aria-hidden="true"></div>
     <div class="fleche" aria-hidden="true">
-      <svg viewBox="0 0 64 64" fill="none" stroke="#f5c518" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#ffc62b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M10 56 L52 14"/><path d="M24 12 H52 V40"/>
       </svg>
       <span>Clique ici</span>
     </div>
 
-    <div class="logo"><small>LE</small><b>QG</b><small>DU BAVARD</small></div>
+    <div class="logo"><small>LE CLUB DES</small><b>BAVARDS</b><small>FREE</small></div>
     <h1>Tu y es presque 🙌</h1>
     <p class="sous">Plus que 2 secondes :</p>
 
     <div class="etapes">
       <div class="etape"><div class="num">1</div><div>Clique sur <span class="pts">⋯</span> en haut à droite</div></div>
       <div class="etape"><div class="num">2</div><div>Choisis <b>« Ouvrir dans le navigateur »</b></div></div>
-      <div class="etape"><div class="num">3</div><div>Le QG s'ouvre dans Telegram 🤝</div></div>
+      <div class="etape"><div class="num">3</div><div>Le Club s'ouvre dans Telegram 🤝</div></div>
     </div>
 
     <a class="lien" href="https://t.me/leqgdubavard">Lien du canal : t.me/leqgdubavard</a>
   </div>
 
   <div id="normal">
-    <div class="logo"><small>LE</small><b>QG</b><small>DU BAVARD</small></div>
-    <h1>Le QG du Bavard</h1>
-    <p class="sous">Des infos de niche sur l'argent, l'entreprise et les opportunités.</p>
-    <a class="btn" href="https://t.me/leqgdubavard">Rejoindre le QG sur Telegram</a>
+    <div class="logo"><small>LE CLUB DES</small><b>BAVARDS</b><small>FREE</small></div>
+    <h1>Le Club des Bavards · Free</h1>
+    <p class="sous">L'argent va toujours quelque part. Autant savoir où.</p>
+    <a class="btn" href="https://t.me/leqgdubavard">Rejoindre le Club sur Telegram</a>
+    <a class="lien" href="https://clubdesbavards.com/?src=telegram-page">Le Premium : clubdesbavards.com</a>
   </div>
 
 <script>
